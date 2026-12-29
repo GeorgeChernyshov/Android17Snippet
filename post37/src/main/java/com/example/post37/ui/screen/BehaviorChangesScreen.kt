@@ -38,6 +38,13 @@ fun BehaviorChangesScreen(onNextClick: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             AppMemoryLimitsBlock()
+            Text(stringResource(R.string.bc_resizability_restrictions))
+            Text(stringResource(
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN)
+                    R.string.bc_resizability_restriction_no
+                else R.string.bc_resizability_restriction_yes
+            ))
+
             Button(onClick = {
                 context.startActivity(
                     Intent(context, ImeVisibilityActivity::class.java)

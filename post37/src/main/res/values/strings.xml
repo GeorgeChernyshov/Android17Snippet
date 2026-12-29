@@ -30,6 +30,9 @@
     <string name="bc_ime_visibility_input_hint">Type here</string>
     <string name="bc_ime_visibility_nav">IME visibility changes</string>
     <string name="bc_ime_visibility_stayed">Keyboard should still be opened</string>
+    <string name="bc_resizability_restrictions">Resizability restrictions are ignored on bigger devices now. This app is locked - try turning the screen</string>
+    <string name="bc_resizability_restriction_no">Your screen will turn - provided the screen is big enough</string>
+    <string name="bc_resizability_restriction_yes">The app should stay locked</string>
 
     <!-- message queue -->
     <string name="message_queue_button">Hold queue lock for 1 second</string>

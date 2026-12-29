@@ -44,10 +44,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@Preview
-@PreviewWrapper(ThemePreviewWrapper::class)
 @Composable
-fun MessageQueueScreen() {
+fun MessageQueueScreen(onNextClick: () -> Unit) {
     val scope = rememberCoroutineScope()
 
     var isRunning by remember { mutableStateOf(false) }
@@ -97,6 +95,10 @@ fun MessageQueueScreen() {
             ) {
                 Text(stringResource(R.string.message_queue_button))
             }
+
+            Button(onClick = onNextClick) {
+                Text(stringResource(R.string.button_next))
+            }
         }
     }
 }
@@ -138,6 +140,13 @@ fun Animation() {
             )
         }
     }
+}
+
+@Composable
+@Preview
+@PreviewWrapper(ThemePreviewWrapper::class)
+fun MessageQueueScreenPreview() {
+    MessageQueueScreen(onNextClick = {})
 }
 
 private suspend fun runQueueExperiment(): Long = withContext(Dispatchers.IO) {

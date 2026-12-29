@@ -12,6 +12,7 @@ import com.example.post37.ui.navigation.Screen
 import com.example.post37.ui.screen.BackgroundAudioScreen
 import com.example.post37.ui.screen.BehaviorChangesScreen
 import com.example.post37.ui.screen.MessageQueueScreen
+import com.example.post37.ui.screen.PrivacyScreen
 import com.example.post37.ui.theme.Android17SnippetTheme
 
 class MainActivity : ComponentActivity() {
@@ -44,7 +45,13 @@ class MainActivity : ComponentActivity() {
                 }
 
                 composable<Screen.MessageQueue> {
-                    MessageQueueScreen()
+                    MessageQueueScreen(
+                        onNextClick = { navController.navigate(Screen.Privacy) }
+                    )
+                }
+
+                composable<Screen.Privacy> {
+                    PrivacyScreen()
                 }
             }
         }

@@ -31,10 +31,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
-@Preview
-@PreviewWrapper(ThemePreviewWrapper::class)
 @Composable
-fun BackgroundAudioScreen() {
+fun BackgroundAudioScreen(onNextClick: () -> Unit) {
     val context = LocalContext.current
     val activity = LocalActivity.current
     val audioInteractor = remember { AudioPlayerInteractor(context) }
@@ -80,6 +78,12 @@ fun BackgroundAudioScreen() {
                         }
                     }
                 )
+            }
+
+            item {
+                Button(onClick = onNextClick) {
+                    Text(stringResource(R.string.button_next))
+                }
             }
         }
     }
@@ -135,4 +139,11 @@ fun BackgroundTestBlockPreview() {
 @Composable
 fun NoWiUTestBlockPreview() {
     NoWiUTestBlock(onClick = {})
+}
+
+@Preview
+@PreviewWrapper(ThemePreviewWrapper::class)
+@Composable
+fun BackgroundAudioScreenPreview() {
+    BackgroundAudioScreen(onNextClick = {})
 }

@@ -48,11 +48,11 @@ fun BehaviorChangesScreen(onNextClick: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(staticString.value)
-        }
-    }
 
-    Button(onClick = onNextClick) {
-        Text(stringResource(R.string.button_next))
+            Button(onClick = onNextClick) {
+                Text(stringResource(R.string.button_next))
+            }
+        }
     }
 }
 

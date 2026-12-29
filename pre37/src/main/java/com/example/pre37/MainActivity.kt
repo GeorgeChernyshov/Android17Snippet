@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.pre37.ui.navigation.Screen
 import com.example.pre37.ui.screen.BackgroundAudioScreen
 import com.example.pre37.ui.screen.BehaviorChangesScreen
+import com.example.pre37.ui.screen.PrivacyScreen
 import com.example.pre37.ui.theme.Android17SnippetTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,13 +32,20 @@ class MainActivity : ComponentActivity() {
                 startDestination = Screen.BehaviorChanges
             ) {
                 composable<Screen.BackgroundAudio> {
-                    BackgroundAudioScreen()
+                    BackgroundAudioScreen(
+                        onNextClick = { navController.navigate(Screen.Privacy) }
+                    )
                 }
 
                 composable<Screen.BehaviorChanges> {
                     BehaviorChangesScreen(
-                        onNextClick = { navController.navigate(Screen.BehaviorChanges) }
+                        onNextClick = { navController.navigate(Screen.BackgroundAudio) }
                     )
+                }
+
+
+                composable<Screen.Privacy> {
+                    PrivacyScreen()
                 }
             }
         }

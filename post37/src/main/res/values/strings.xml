@@ -5,6 +5,7 @@
     <string name="label_background_audio">Background Audio</string>
     <string name="label_behavior_changes">Behavior Changes</string>
     <string name="label_message_queue">Message Queue</string>
+    <string name="label_privacy">Privacy</string>
 
     <!-- common buttons -->
     <string name="button_back">Back</string>
@@ -46,4 +47,10 @@
     <string name="notification_audio_text">Running the audio hardening test</string>
     <string name="notification_channel_name">Notification Channel</string>
     <string name="notification_channel_description">Channel description</string>
+
+    <!-- privacy -->
+    <string name="privacy_local_network_permission_button">Send UDP Packet</string>
+    <string name="privacy_local_network_permission_hint">Try sending a packet through local network</string>
+    <string name="privacy_local_network_permission_no">Packet will be sent with no issues</string>
+    <string name="privacy_local_network_permission_yes">Android 17 introduced a separate permission for local networks so you will be prompted to allow this action before proceeding</string>
 </resources>

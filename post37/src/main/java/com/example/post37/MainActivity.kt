@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.post37.ui.navigation.Screen
 import com.example.post37.ui.screen.BackgroundAudioScreen
 import com.example.post37.ui.screen.BehaviorChangesScreen
+import com.example.post37.ui.screen.MessageQueueScreen
 import com.example.post37.ui.theme.Android17SnippetTheme
 
 class MainActivity : ComponentActivity() {
@@ -31,13 +32,19 @@ class MainActivity : ComponentActivity() {
                 startDestination = Screen.BehaviorChanges
             ) {
                 composable<Screen.BackgroundAudio> {
-                    BackgroundAudioScreen()
+                    BackgroundAudioScreen(
+                        onNextClick = { navController.navigate(Screen.MessageQueue) }
+                    )
                 }
 
                 composable<Screen.BehaviorChanges> {
                     BehaviorChangesScreen(
                         onNextClick = { navController.navigate(Screen.BackgroundAudio) }
                     )
+                }
+
+                composable<Screen.MessageQueue> {
+                    MessageQueueScreen()
                 }
             }
         }

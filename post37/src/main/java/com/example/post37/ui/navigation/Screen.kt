@@ -18,4 +18,10 @@ sealed class Screen(val route: String, @StringRes val resourceId: Int) {
         route = "behaviorChanges",
         resourceId = R.string.label_behavior_changes
     )
+
+    @Serializable
+    data object MessageQueue : Screen(
+        route = "messageQueue",
+        resourceId = R.string.label_message_queue
+    )
 }

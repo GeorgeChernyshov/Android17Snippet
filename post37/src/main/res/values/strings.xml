@@ -4,6 +4,7 @@
     <!-- screen labels -->
     <string name="label_background_audio">Background Audio</string>
     <string name="label_behavior_changes">Behavior Changes</string>
+    <string name="label_message_queue">Message Queue</string>
 
     <!-- common buttons -->
     <string name="button_back">Back</string>
@@ -29,6 +30,13 @@
     <string name="bc_ime_visibility_input_hint">Type here</string>
     <string name="bc_ime_visibility_nav">IME visibility changes</string>
     <string name="bc_ime_visibility_stayed">Keyboard should still be opened</string>
+
+    <!-- message queue -->
+    <string name="message_queue_button">Hold queue lock for 1 second</string>
+    <string name="message_queue_hint">This button takes the main looper and holds it for one second. It also sends a message and measures response time</string>
+    <string name="message_queue_impl_blocking">This will block the main thread and stop the animation</string>
+    <string name="message_queue_impl_non_blocking">Android 17 made MessageQueue non-blocking, so the message response time will be small and animation will keep running smoothly</string>
+    <string name="message_queue_time">Message delivery time</string>
 
     <!-- notifications -->
     <string name="notification_audio_title">Background audio demo</string>

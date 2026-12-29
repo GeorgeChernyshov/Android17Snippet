@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.pre37.ui.navigation.Screen
 import com.example.pre37.ui.screen.BackgroundAudioScreen
+import com.example.pre37.ui.screen.BehaviorChangesScreen
 import com.example.pre37.ui.theme.Android17SnippetTheme
 
 class MainActivity : ComponentActivity() {
@@ -27,10 +28,16 @@ class MainActivity : ComponentActivity() {
         Android17SnippetTheme {
             NavHost(
                 navController = navController,
-                startDestination = Screen.BackgroundAudio
+                startDestination = Screen.BehaviorChanges
             ) {
                 composable<Screen.BackgroundAudio> {
                     BackgroundAudioScreen()
+                }
+
+                composable<Screen.BehaviorChanges> {
+                    BehaviorChangesScreen(
+                        onNextClick = { navController.navigate(Screen.BehaviorChanges) }
+                    )
                 }
             }
         }

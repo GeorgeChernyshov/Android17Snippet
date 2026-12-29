@@ -2,14 +2,15 @@ package com.example.post37.ui.screen
 
 import android.content.Intent
 import android.os.Build
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -26,6 +27,20 @@ import com.example.post37.ui.theme.ThemePreviewWrapper
 @Composable
 fun BehaviorChangesScreen(onNextClick: () -> Unit) {
     val context = LocalContext.current
+
+    val staticString = produceState(STATIC_STRING)  {
+        val field = Class.forName("com.example.post37.ui.screen.BehaviorChangesScreenKt")
+            .getDeclaredField("STATIC_STRING")
+
+        try {
+            field.isAccessible = true
+            field.set(null, "This string was illegally modified via reflection")
+        } catch (e: Exception) {
+            Log.e("Android17Snippet", e.message.orEmpty())
+        }
+
+        value = field.get(null) as String
+    }
 
     Scaffold(
         topBar = { AppBar(name = stringResource(Screen.BehaviorChanges.resourceId)) }
@@ -53,6 +68,8 @@ fun BehaviorChangesScreen(onNextClick: () -> Unit) {
                 Text(stringResource(R.string.bc_ime_visibility_nav))
             }
 
+            Text(staticString.value)
+
             Button(onClick = onNextClick) {
                 Text(stringResource(R.string.button_next))
             }
@@ -78,3 +95,5 @@ fun AppMemoryLimitsBlock() = Block {
 fun BehaviorChangesScreenPreview() {
     BehaviorChangesScreen(onNextClick = {})
 }
+
+const val STATIC_STRING = "This is a const string that cannot be changed"

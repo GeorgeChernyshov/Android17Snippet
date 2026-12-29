@@ -3,6 +3,10 @@
 
     <!-- screen labels -->
     <string name="label_background_audio">Background Audio</string>
+    <string name="label_behavior_changes">Behavior Changes</string>
+
+    <!-- common buttons -->
+    <string name="button_next">Go Next</string>
 
     <!-- background audio -->
     <string name="background_audio_hint">This is a demonstration of different scenarios of working with background audio. All these buttons play the sound in the background, but they do it differently. All these buttons will background your app, request audio focus and play the sound, changing the volume up and down.</string>
